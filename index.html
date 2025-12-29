@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Level 3 - Image Manipulation</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f2f2f2;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    /* ================= GALLERY ================= */
+
+    .gallery-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .gallery-thumbs img {
+      width: 120px;
+      height: 80px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery-thumbs img:hover {
+      transform: scale(1.05);
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .gallery-preview {
+      display: flex;
+      justify-content: center;
+    }
+
+    .gallery-preview img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    #g1:checked ~ .gallery-preview .img1,
+    #g2:checked ~ .gallery-preview .img2,
+    #g3:checked ~ .gallery-preview .img3 {
+      display: block;
+    }
+
+    /* ================= SLIDESHOW ================= */
+
+    .slideshow {
+      width: 100%;
+      max-width: 500px;
+      margin: 30px auto 0;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .slides {
+      display: flex;
+      width: 1500px;
+      animation: slide 9s infinite;
+    }
+
+    .slides img {
+      width: 500px;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      33% { transform: translateX(-500px); }
+      66% { transform: translateX(-1000px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 600px) {
+      .slides {
+        width: 900px;
+      }
+
+      .slides img {
+        width: 300px;
+        height: 200px;
+      }
+
+      @keyframes slide {
+        0% { transform: translateX(0); }
+        33% { transform: translateX(-300px); }
+        66% { transform: translateX(-600px); }
+        100% { transform: translateX(0); }
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+ <body>
+
+  <div class="container">
+
+    <!-- ===== IMAGE GALLERY ===== -->
+    <h2>📷 Image Gallery</h2>
+    <p style="text-align:center; margin-bottom:20px; color:#555;">
+      This image gallery displays thumbnail images. When a thumbnail is clicked,
+      the selected image is enlarged using pure HTML and CSS without JavaScript.
+    </p>
+
+    <input type="radio" name="gallery" id="g1" checked>
+    <input type="radio" name="gallery" id="g2">
+    <input type="radio" name="gallery" id="g3">
+
+    <div class="gallery-thumbs">
+      <label for="g1"><img src="https://picsum.photos/id/1015/500/300" alt="Nature Image 1"></label>
+      <label for="g2"><img src="https://picsum.photos/id/1016/500/300" alt="Nature Image 2"></label>
+      <label for="g3"><img src="https://picsum.photos/id/1018/500/300" alt="Nature Image 3"></label>
+    </div>
+
+    <div class="gallery-preview">
+      <img src="https://picsum.photos/id/1015/500/300" class="img1">
+      <img src="https://picsum.photos/id/1016/500/300" class="img2">
+      <img src="https://picsum.photos/id/1018/500/300" class="img3">
+    </div>
+
+    <!-- ===== SLIDESHOW ===== -->
+    <h2 style="margin-top:40px;">🎞️ Image Slideshow</h2>
+    <p style="text-align:center; margin-bottom:20px; color:#555;">
+      This is an automatic image slideshow created using CSS animations.
+      Images transition smoothly every few seconds without any user interaction.
+    </p>
+
+    <div class="slideshow">
+      <div class="slides">
+        <img src="https://picsum.photos/id/1020/500/300" alt="Slideshow Image 1">
+        <img src="https://picsum.photos/id/1021/500/300" alt="Slideshow Image 2">
+        <img src="https://picsum.photos/id/1022/500/300" alt="Slideshow Image 3">
+      </div>
+    </div>
+
+    <!-- ===== FOOTER INFO ===== -->
+    <p style="text-align:center; margin-top:30px; font-size:14px; color:#777;">
+      Level 3 Task – Image Manipulation using HTML and CSS
+    </p>
+
+  </div>
+
+</body>
+
+   
